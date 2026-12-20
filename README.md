@@ -7,7 +7,7 @@ request it makes, and names every third party it talks to: fonts, analytics, ad
 pixels, session replay, embeds, CDNs. Each one is explained and weighed, and the
 page gets a privacy grade from A+ to F.
 
-![Spillcheck showing a page that contacts 2 third parties: Google Fonts and Google Tag Manager](docs/screenshot.png)
+![Spillcheck showing a page that contacts 5 third parties, graded F, grouped into advertising, analytics, social, tag manager and fonts](docs/screenshot.png)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fobrienafc%2Fspillcheck&project-name=spillcheck)
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/obrienafc/spillcheck)
