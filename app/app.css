@@ -1,31 +1,34 @@
 /* Spillcheck
-   One accent colour (interactive elements and the result number), one icon
-   set (Lucide, 1.75 stroke), one large number per screen, motion limited to
+   Dark paper, hairlines and one self-hosted grotesk, in step with patrickob.me.
+   One accent colour (focus, selection and the result number), one icon set
+   (Lucide, 1.75 stroke), one large number per screen, motion limited to
    150–200ms state changes. Sizes are in rem so text follows the reader's
-   font-size setting. */
+   font-size setting. The font is served from this site, since a page that
+   audits third parties shouldn't contact one. */
 
 :root {
-  --bg: #f5f5f7;
-  --surface: #ffffff;
-  --fill: rgba(118, 118, 128, 0.12);
-  --text: #1d1d1f;
-  --text-2: #6e6e73; /* 4.7:1 on --bg, 5.1:1 on --surface */
-  --separator: rgba(0, 0, 0, 0.1);
-  --accent: #0066cc; /* 5.1:1 on --bg */
+  --bg: #f6f3ef;
+  --surface: #fffdfb;
+  --fill: rgba(22, 22, 21, 0.05);
+  --text: #161615;
+  --text-2: #5c5750; /* 6.3:1 on --bg, 6.9:1 on --surface */
+  --separator: #d9d3ca;
+  --accent: #c3011e; /* 5.9:1 on --bg */
   --on-accent: #ffffff;
-  --focus: rgba(0, 102, 204, 0.45);
+  --focus: #c3011e;
+  --segment-on: #161615;
+  --on-segment: #f6f3ef;
 
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue',
-    'Segoe UI', Roboto, sans-serif;
+  --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Type scale (at the default 16px root) */
   --t-hero: clamp(4.5rem, 12vw, 7rem); /* 72–112 */
-  --t-title: clamp(2.125rem, 5vw, 3rem); /* 34–48 */
+  --t-title: clamp(2.5rem, 7vw, 6rem); /* 40–96 */
   --t-h2: 1.75rem; /* 28 */
-  --t-h3: 1.25rem; /* 20 */
-  --t-lead: 1.1875rem; /* 19 */
-  --t-body: 1.0625rem; /* 17 */
+  --t-h3: 1.5rem; /* 24 */
+  --t-lead: 1.125rem; /* 18 */
+  --t-body: 1rem; /* 16 */
   --t-callout: 0.9375rem; /* 15 */
   --t-caption: 0.8125rem; /* 13 */
 
@@ -36,70 +39,83 @@
   --s5: 3rem;
   --s6: 6rem;
 
-  --radius: 1.125rem;
-  --radius-sm: 0.75rem;
-  --page: 72rem;
+  --radius: 0.875rem;
+  --radius-sm: 0.625rem;
+  --page: 80rem;
   --fast: 150ms;
   --base: 200ms;
-  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-  --segment-on: #ffffff;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
 /* Dark: follows the system unless the viewer picked a theme (data-theme). */
 :root[data-theme='dark'] {
-  --bg: #000000;
-  --surface: #1c1c1e;
-  --fill: rgba(118, 118, 128, 0.24);
-  --text: #f5f5f7;
-  --text-2: #98989d;
-  --separator: rgba(255, 255, 255, 0.12);
-  --accent: #2997ff;
-  --on-accent: #000000;
-  --focus: rgba(41, 151, 255, 0.5);
-  --segment-on: #636366;
+  --bg: #0c0c0b;
+  --surface: #161615;
+  --fill: rgba(246, 243, 239, 0.07);
+  --text: #f6f3ef;
+  --text-2: #aaa59e;
+  --separator: #383633;
+  --accent: #ff7b89;
+  --on-accent: #0c0c0b;
+  --focus: #ff7b89;
+  --segment-on: #f6f3ef;
+  --on-segment: #0c0c0b;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --fill: rgba(118, 118, 128, 0.24);
-    --text: #f5f5f7;
-    --text-2: #98989d;
-    --separator: rgba(255, 255, 255, 0.12);
-    --accent: #2997ff;
-    --on-accent: #000000;
-    --focus: rgba(41, 151, 255, 0.5);
-    --segment-on: #636366;
+    --bg: #0c0c0b;
+    --surface: #161615;
+    --fill: rgba(246, 243, 239, 0.07);
+    --text: #f6f3ef;
+    --text-2: #aaa59e;
+    --separator: #383633;
+    --accent: #ff7b89;
+    --on-accent: #0c0c0b;
+    --focus: #ff7b89;
+    --segment-on: #f6f3ef;
+    --on-segment: #0c0c0b;
     color-scheme: dark;
   }
 }
 
-/* Increase Contrast: stronger secondary text, separators and fills. */
+/* Increase Contrast: stronger secondary text and separators. */
 @media (prefers-contrast: more) {
   :root {
-    --text-2: #3a3a3c;
-    --separator: rgba(0, 0, 0, 0.35);
-    --fill: rgba(118, 118, 128, 0.22);
-    --accent: #0050a0;
+    --text-2: #3a3731;
+    --separator: #7d766c;
   }
   :root[data-theme='dark'] {
-    --text-2: #d1d1d6;
-    --separator: rgba(255, 255, 255, 0.4);
-    --fill: rgba(118, 118, 128, 0.4);
-    --accent: #6cb4ff;
+    --text-2: #d6d1ca;
+    --separator: #8f8a84;
   }
 }
 
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --text-2: #d1d1d6;
-    --separator: rgba(255, 255, 255, 0.4);
-    --fill: rgba(118, 118, 128, 0.4);
-    --accent: #6cb4ff;
+    --text-2: #d6d1ca;
+    --separator: #8f8a84;
   }
+}
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/schibsted-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/schibsted-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 * {
@@ -116,17 +132,19 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 400 var(--t-body) / 1.47 var(--font);
-  letter-spacing: -0.022em;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--accent);
-  text-decoration: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration-color: var(--accent);
 }
 
 button,
@@ -141,7 +159,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -194,25 +212,29 @@ svg {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 0.5px solid var(--separator);
+  background: var(--bg);
+  border-bottom: 1px solid var(--separator);
 }
 
 .navbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 3.25rem;
+  min-height: 4rem;
 }
 
 .brand {
   display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
+  align-items: baseline;
   color: var(--text);
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand-dot {
+  color: var(--accent);
 }
 
 .brand:hover,
@@ -228,9 +250,9 @@ svg {
 
 .theme-toggle {
   display: inline-flex;
-  padding: 2px;
-  border-radius: 9px;
-  background: var(--fill);
+  padding: 3px;
+  border: 1px solid var(--separator);
+  border-radius: 100px;
 }
 
 .theme-toggle button {
@@ -239,7 +261,7 @@ svg {
   width: 2rem;
   height: 2rem;
   border: 0;
-  border-radius: 7px;
+  border-radius: 50%;
   background: transparent;
   color: var(--text-2);
   transition:
@@ -253,8 +275,7 @@ svg {
 
 .theme-toggle button[aria-checked='true'] {
   background: var(--segment-on);
-  color: var(--text);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  color: var(--on-segment);
 }
 
 .quiet-link {
@@ -274,10 +295,8 @@ svg {
 /* Hero & form --------------------------------------------------------------- */
 
 .hero {
-  max-width: 45rem;
   padding-top: var(--s6);
   padding-bottom: var(--s4);
-  text-align: center;
 }
 
 .hero.compact {
@@ -287,23 +306,24 @@ svg {
 
 .hero h1 {
   margin: 0;
+  max-width: 14ch;
   font-size: var(--t-title);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
 .hero-sub {
-  max-width: 35rem;
-  margin: var(--s3) auto 0;
+  max-width: 36rem;
+  margin: var(--s4) 0 0;
   color: var(--text-2);
   font-size: var(--t-lead);
   line-height: 1.42;
 }
 
 .scan-form {
-  margin: var(--s5) auto 0;
-  text-align: left;
+  max-width: 48rem;
+  margin: var(--s5) 0 0;
 }
 
 .hero.compact .scan-form {
@@ -314,22 +334,18 @@ svg {
   display: flex;
   gap: var(--s2);
   padding: 0.375rem;
-  border-radius: 980px;
-  background: var(--surface);
-  box-shadow:
-    0 0 0 1px var(--separator),
-    0 2px 12px rgba(0, 0, 0, 0.04);
-  transition: box-shadow var(--fast) var(--ease);
+  border: 1px solid var(--separator);
+  border-radius: 100px;
+  background: transparent;
+  transition: border-color var(--fast) var(--ease);
 }
 
 .field:focus-within {
-  box-shadow:
-    0 0 0 3px var(--focus),
-    0 2px 12px rgba(0, 0, 0, 0.04);
+  border-color: var(--text);
 }
 
 .field[data-invalid] {
-  box-shadow: 0 0 0 2px var(--text);
+  border-color: var(--accent);
 }
 
 .field input {
@@ -340,6 +356,10 @@ svg {
   border: 0;
   outline: 0;
   background: none;
+}
+
+.field input:focus-visible {
+  outline: 0;
 }
 
 .field input::placeholder {
@@ -363,8 +383,10 @@ svg {
   gap: 0.375rem;
   min-height: 2.75rem;
   padding: 0 1.375rem;
-  border: 0;
-  border-radius: 980px;
+  border: 1px solid var(--separator);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--text);
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -373,12 +395,13 @@ svg {
 }
 
 .button.primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--segment-on);
+  background: var(--segment-on);
+  color: var(--on-segment);
 }
 
 .button.primary:hover {
-  background: color-mix(in srgb, var(--accent) 88%, var(--text));
+  opacity: 0.88;
 }
 
 .button.primary:disabled {
@@ -388,8 +411,9 @@ svg {
 
 .button.plain {
   padding: 0 0.875rem;
+  border-color: transparent;
   background: transparent;
-  color: var(--accent);
+  color: var(--text);
   font-size: var(--t-callout);
 }
 
@@ -401,12 +425,14 @@ svg {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: inherit;
   font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .text-button:hover {
-  text-decoration: underline;
+  text-decoration-color: var(--accent);
 }
 
 /* Main states ---------------------------------------------------------------- */
@@ -425,15 +451,14 @@ svg {
 
 .single,
 .idle {
-  max-width: 45rem;
-  margin: 0 auto;
+  max-width: 48rem;
+  margin: 0;
 }
 
 .examples {
   margin: 0;
   color: var(--text-2);
   font-size: var(--t-callout);
-  text-align: center;
 }
 
 .how {
@@ -452,6 +477,7 @@ svg {
 
 .how li {
   padding: var(--s4);
+  border: 1px solid var(--separator);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text-2);
@@ -461,7 +487,7 @@ svg {
   margin: var(--s2) 0 0;
   color: var(--text);
   font-size: var(--t-body);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .how p {
@@ -477,6 +503,7 @@ svg {
   align-items: flex-start;
   gap: var(--s2);
   padding: var(--s4);
+  border: 1px solid var(--separator);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -501,7 +528,7 @@ svg {
   margin: 0;
   color: var(--accent);
   font-size: var(--t-hero);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
@@ -514,42 +541,45 @@ svg {
 .hero-label {
   margin: var(--s1) 0 0;
   font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
 }
 
 /* Segmented control */
 
 .segmented {
   display: inline-flex;
+  gap: var(--s2);
   max-width: 100%;
-  padding: 2px;
-  border-radius: 9px;
-  background: var(--fill);
 }
 
 .segmented button {
-  min-height: 2rem;
-  padding: 0 0.875rem;
-  border: 0;
-  border-radius: 7px;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--separator);
+  border-radius: 100px;
   background: transparent;
   color: var(--text);
   font-size: var(--t-callout);
-  font-weight: 500;
   white-space: nowrap;
   transition:
     background-color var(--fast) var(--ease),
-    box-shadow var(--fast) var(--ease);
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.segmented button:hover {
+  border-color: var(--text);
 }
 
 .segmented button[aria-checked='true'] {
+  border-color: var(--segment-on);
   background: var(--segment-on);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  color: var(--on-segment);
 }
 
 .segmented.small button {
-  min-height: 1.75rem;
+  min-height: 1.875rem;
   font-size: var(--t-caption);
 }
 
@@ -587,7 +617,6 @@ svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: var(--s2);
   margin-top: 0.75rem;
   color: var(--text-2);
@@ -637,7 +666,7 @@ svg {
   display: grid;
   width: 100%;
   margin: var(--s2) 0 0;
-  border-top: 0.5px solid var(--separator);
+  border-top: 1px solid var(--separator);
 }
 
 .facts div {
@@ -645,7 +674,7 @@ svg {
   justify-content: space-between;
   gap: var(--s3);
   padding: 0.625rem 0;
-  border-bottom: 0.5px solid var(--separator);
+  border-bottom: 1px solid var(--separator);
   font-size: var(--t-callout);
 }
 
@@ -655,7 +684,7 @@ svg {
 
 .facts dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -677,7 +706,7 @@ svg {
   width: 100%;
   margin: var(--s3) 0 0;
   padding: var(--s3) 0 0;
-  border-top: 0.5px solid var(--separator);
+  border-top: 1px solid var(--separator);
   list-style: none;
   font-size: var(--t-callout);
 }
@@ -696,7 +725,7 @@ svg {
 }
 
 .stages li[data-state='active'] {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .spin {
@@ -713,7 +742,6 @@ svg {
   margin: var(--s3) 0 0;
   color: var(--text-2);
   font-size: var(--t-caption);
-  text-align: center;
 }
 
 /* Error */
@@ -733,9 +761,9 @@ svg {
 .error-state h2 {
   margin: 0;
   font-size: var(--t-h2);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 .error-state p {
@@ -807,6 +835,7 @@ svg {
 .index ul {
   margin: 0;
   padding: var(--s1) 0;
+  border: 1px solid var(--separator);
   border-radius: var(--radius);
   background: var(--surface);
   list-style: none;
@@ -844,6 +873,7 @@ svg {
   align-items: center;
   gap: var(--s2) var(--s3);
   padding: var(--s3) var(--s4);
+  border: 1px solid var(--separator);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -855,7 +885,7 @@ svg {
   width: 100%;
   margin: 0;
   font-size: var(--t-callout);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .badge-section h3 svg {
@@ -873,8 +903,8 @@ svg {
   gap: 0.75rem;
   margin: 0;
   padding: var(--s3);
+  border: 1px solid var(--separator);
   border-radius: var(--radius-sm);
-  background: var(--fill);
   font-size: var(--t-callout);
 }
 
@@ -904,8 +934,8 @@ svg {
   margin: 0;
   color: var(--text);
   font-size: var(--t-h3);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
 }
 
 .group-count {
@@ -922,13 +952,14 @@ svg {
   margin: 0;
   padding: 0;
   list-style: none;
+  border: 1px solid var(--separator);
   border-radius: var(--radius);
   background: var(--surface);
   overflow: hidden;
 }
 
 .list > li + li {
-  border-top: 0.5px solid var(--separator);
+  border-top: 1px solid var(--separator);
 }
 
 .row summary {
@@ -967,7 +998,7 @@ svg {
 }
 
 .row-title {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .row-company {
@@ -1032,7 +1063,7 @@ svg {
 
 .legend strong {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Footer -------------------------------------------------------------------- */
@@ -1041,7 +1072,7 @@ svg {
   margin-top: var(--s6);
   padding-top: var(--s4);
   padding-bottom: var(--s5);
-  border-top: 0.5px solid var(--separator);
+  border-top: 1px solid var(--separator);
   color: var(--text-2);
   font-size: var(--t-caption);
 }
@@ -1058,8 +1089,8 @@ svg {
 .states > h1 {
   margin: 0;
   font-size: 2.125rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.04em;
 }
 
 .states-nav {
@@ -1078,9 +1109,7 @@ svg {
   margin: 0;
   color: var(--text-2);
   font-size: var(--t-caption);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 500;
 }
 
 .frame-head p {
@@ -1107,6 +1136,7 @@ svg {
 
 .error-cell {
   padding: 0 var(--s3);
+  border: 1px solid var(--separator);
   border-radius: var(--radius-sm);
   background: var(--surface);
 }

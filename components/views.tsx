@@ -16,7 +16,6 @@ import {
   LoaderCircle,
   MonitorSmartphone,
   RotateCcw,
-  ScanSearch,
   ShieldCheck,
   Type,
 } from 'lucide-react';
@@ -101,8 +100,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <nav className="navbar">
         <div className="navbar-inner">
           <a className="brand" href="/">
-            <ScanSearch size={22} strokeWidth={STROKE} aria-hidden />
             Spillcheck
+            <span className="brand-dot" aria-hidden>
+              .
+            </span>
           </a>
           <div className="nav-actions">
             <ThemeToggle />
